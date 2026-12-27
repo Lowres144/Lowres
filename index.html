@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GuriRasa — Oleh-Oleh Khas Tanjung Pinang</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter (gaya SF Pro / iOS) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'San Francisco', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        plum: {
+                            950: '#2E1065',
+                            900: '#3B0764',
+                            800: '#4C1D95',
+                            700: '#6D28D9',
+                            600: '#7C3AED',
+                            500: '#8B5CF6',
+                            100: '#EDE9FE',
+                            50: '#F5F3FF',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Latar belakang utama ungu-putih pastel & ornamen kaca cair */
+        body {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F5F3FF 45%, #EDE9FE 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #2E1065;
+        }
+
+        .liquid-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(80px);
+            opacity: 0.55;
+            z-index: -1;
+            pointer-events: none;
+            animation: floatOrb 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(35px, -40px) scale(1.08); }
+            100% { transform: translate(-25px, 30px) scale(0.95); }
+        }
+
+        /* Inti gaya iOS Liquid Glass */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.58);
+            backdrop-filter: blur(24px) saturate(180%);
+            -webkit-backdrop-filter: blur(24px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 0 20px 45px -12px rgba(76, 29, 149, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.64);
+            backdrop-filter: blur(20px) saturate(170%);
+            -webkit-backdrop-filter: blur(20px) saturate(170%);
+            border: 1px solid rgba(255, 255, 255, 0.82);
+            box-shadow: 0 12px 32px -10px rgba(109, 40, 217, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 22px 44px -12px rgba(109, 40, 217, 0.18), inset 0 1px 1px rgba(255, 255, 255, 1);
+        }
+
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(26px) saturate(190%);
+            -webkit-backdrop-filter: blur(26px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.86);
+            box-shadow: 0 10px 30px -8px rgba(76, 29, 149, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.68);
+            border: 1px solid rgba(139, 92, 246, 0.22);
+            transition: all 0.2s ease;
+        }
+
+        .glass-input:focus {
+            background: rgba(255, 255, 255, 0.94);
+            border-color: rgba(124, 58, 237, 0.55);
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.14);
+            outline: none;
+        }
+
+        /* iOS Segmented Control */
+        .segment-btn {
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .segment-btn.active {
+            background: #FFFFFF;
+            color: #5B21B6;
+            box-shadow: 0 4px 14px rgba(91, 33, 182, 0.14), 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(237, 233, 254, 0.4);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(109, 40, 217, 0.55);
+        }
+
+        /* Toast Notification */
+        .toast-enter {
+            transform: translate(-50%, 0);
+            opacity: 1;
+        }
+
+        /* Animasi Floating & Crossfade pada 2 Kartu Hero */
+        @keyframes floatSlowA {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-8px) rotate(-1deg); }
+        }
+        @keyframes floatSlowB {
+            0%, 100% { transform: translateY(14px) rotate(2deg); }
+            50% { transform: translateY(4px) rotate(1deg); }
+        }
+        .hero-float-a {
+            animation: floatSlowA 6s ease-in-out infinite;
+        }
+        .hero-float-b {
+            animation: floatSlowB 6.5s ease-in-out infinite;
+        }
+        .hero-img-fade {
+            transition: opacity 0.5s ease, transform 0.6s ease;
+        }
+        .hero-img-fade.is-switching {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-purple-200 selection:text-purple-900">
+
+    <!-- Floating Gradient Orbs (Lapisan Kedalaman Liquid Glass) -->
+    <div class="liquid-orb w-80 h-80 bg-purple-400 top-[-60px] left-[-60px]"></div>
+    <div class="liquid-orb w-96 h-96 bg-fuchsia-300 top-[18%] right-[-90px]" style="animation-delay: -5s;"></div>
+    <div class="liquid-orb w-80 h-80 bg-indigo-300 bottom-[10%] left-[12%]" style="animation-delay: -9s;"></div>
+    <div class="liquid-orb w-72 h-72 bg-violet-400 bottom-[-50px] right-[18%]" style="animation-delay: -3s;"></div>
+
+    <!-- Header / Floating Pill Navbar -->
+    <header class="fixed top-4 inset-x-0 z-40 px-4">
+        <nav class="max-w-5xl mx-auto glass-pill rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+            <!-- Kiri: Logo SVG Ikan & Keong Gong-Gong + Nama Brand -->
+            <a href="#" onclick="showMainView(); window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="flex items-center gap-2.5 group shrink-0">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-violet-600 via-purple-600 to-fuchsia-500 flex items-center justify-center text-white shadow-md shadow-purple-500/30 group-hover:scale-105 transition-transform p-1.5">
+                    <!-- Inline SVG: Ikan & Keong Gong-Gong -->
+                    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                        <!-- Ikan -->
+                        <path d="M5 14C8.5 9.5 16.5 9.5 21.5 13C24.5 10.5 28 10 30 11C28.5 13 28.5 15 30 17C28 18 24.5 17.5 21.5 15C16.5 18.5 8.5 18.5 5 14Z" fill="white"/>
+                        <circle cx="10.5" cy="13.5" r="1.2" fill="#6D28D9"/>
+                        <!-- Keong Gong-Gong -->
+                        <path d="M10 25C10 21.5 14.5 19.5 19.5 20.5C23 21.2 26 23 26.5 25.5C27 28 24 30 19.5 30C14.5 30 10 28 10 25Z" fill="#F5F3FF" stroke="white" stroke-width="1"/>
+                        <path d="M15 21.5C14.2 23.5 14.2 26.5 15.2 28.8" stroke="#7C3AED" stroke-width="1.3" stroke-linecap="round"/>
+                        <path d="M19.5 21C18.8 23.5 18.8 27 19.8 29.5" stroke="#7C3AED" stroke-width="1.3" stroke-linecap="round"/>
+                        <path d="M23.5 22.5C23 24.2 23 26.5 23.8 28.2" stroke="#7C3AED" stroke-width="1.2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="leading-tight">
+                    <span class="font-bold text-sm sm:text-base tracking-tight text-purple-950 block">GuriRasa</span>
+                    <span class="text-[10px] font-medium text-purple-600/80 hidden sm:block">Oleh-Oleh Kepri</span>
+                </div>
+            </a>
+
+            <!-- Navigasi Cepat Desktop -->
+            <div class="hidden md:flex items-center gap-1 bg-purple-100/50 p-1 rounded-full border border-white/60">
+                <a href="#menu" onclick="showMainView(); return true;" class="px-4 py-1.5 rounded-full text-sm font-medium text-purple-900/80 hover:text-purple-950 hover:bg-white/70 transition-all">Katalog Menu</a>
+                <a href="#keunggulan" onclick="showMainView(); return true;" class="px-4 py-1.5 rounded-full text-sm font-medium text-purple-900/80 hover:text-purple-950 hover:bg-white/70 transition-all">Keunggulan</a>
+                <button onclick="showUmkmView()" class="px-4 py-1.5 rounded-full text-sm font-medium text-purple-900/80 hover:text-purple-950 hover:bg-white/70 transition-all inline-flex items-center gap-1.5">
+                    Mitra UMKM
+                    <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500 text-white">Baru</span>
+                </button>
+            </div>
+
+            <!-- Kanan: Tombol Riwayat Pembelian + Tombol Menu Hamburger -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="openHistory()" aria-label="Riwayat Pembelian" class="relative flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/80 hover:bg-white text-purple-900 border border-white/90 text-xs sm:text-sm font-semibold shadow-sm active:scale-95 transition-all">
+                    <i data-lucide="history" class="w-4 h-4 text-violet-600"></i>
+                    <span class="hidden sm:inline">Riwayat</span>
+                </button>
+                <button onclick="toggleNavMenu()" id="menu-toggle-btn" aria-label="Buka Menu" class="flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700 text-white shadow-lg shadow-purple-500/25 active:scale-95 transition-all">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Dropdown Menu Navigasi iOS Liquid Glass -->
+        <div id="nav-dropdown" class="hidden max-w-5xl mx-auto mt-2.5 glass-panel rounded-3xl p-3 space-y-1 shadow-2xl border border-white/90">
+            <button onclick="showMainView(); window.scrollTo({top: 0, behavior: 'smooth'}); toggleNavMenu(false);" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-semibold text-purple-950 hover:bg-white/75 transition-all text-left">
+                <span class="flex items-center gap-3">
+                    <i data-lucide="home" class="w-4 h-4 text-violet-600"></i>
+                    Beranda
+                </span>
+            </button>
+            <button onclick="showMainView(); document.getElementById('menu').scrollIntoView({behavior: 'smooth'}); toggleNavMenu(false);" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-semibold text-purple-950 hover:bg-white/75 transition-all text-left">
+                <span class="flex items-center gap-3">
+                    <i data-lucide="utensils" class="w-4 h-4 text-violet-600"></i>
+                    Katalog Menu
+                </span>
+            </button>
+            <button onclick="showMainView(); document.getElementById('keunggulan').scrollIntoView({behavior: 'smooth'}); toggleNavMenu(false);" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-semibold text-purple-950 hover:bg-white/75 transition-all text-left">
+                <span class="flex items-center gap-3">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-violet-600"></i>
+                    Keunggulan
+                </span>
+            </button>
+            <button onclick="showUmkmView(); toggleNavMenu(false);" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-semibold text-purple-950 hover:bg-white/75 transition-all text-left">
+                <span class="flex items-center gap-3">
+                    <i data-lucide="store" class="w-4 h-4 text-fuchsia-600"></i>
+                    Mitra UMKM
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500 text-white shadow-sm">Baru</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Konten Utama (Beranda + Katalog + Keunggulan) -->
+    <main id="main-view" class="pt-28 pb-32 px-4 sm:px-6 max-w-6xl mx-auto space-y-16 sm:space-y-20">
+        <!-- Hero Section -->
+        <section class="glass-panel rounded-[2.25rem] p-6 sm:p-10 md:p-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-center">
+                <!-- Kiri: Teks & CTA -->
+                <div class="space-y-5 text-center lg:text-left">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-purple-200/70 text-purple-800 text-xs font-semibold shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Oleh-Oleh Khas Tanjung Pinang
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-purple-950 leading-tight">
+                        Gurih &amp; Renyah Khas <span class="bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-500 bg-clip-text text-transparent">Kepulauan Riau</span>
+                    </h1>
+                    <p class="text-sm sm:text-base text-purple-900/75 leading-relaxed max-w-lg mx-auto lg:mx-0">
+                        Nikmati pilihan otak-otak bakar hangat, kerupuk seafood renyah, hingga kue tradisional Melayu asli Tanjung Pinang dari <strong>GuriRasa</strong>.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+                        <a href="#menu" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700 text-white text-sm font-bold shadow-lg shadow-purple-500/25 active:scale-95 transition-all">
+                            <i data-lucide="utensils" class="w-4 h-4"></i>
+                            Lihat Menu
+                        </a>
+                        <button onclick="orderDirectWA()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-95 text-white text-sm font-bold shadow-lg shadow-emerald-500/20 active:scale-95 transition-all">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            Pesan via WhatsApp
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kanan: 2 Kartu Persegi Kecil Berdampingan + Auto-Slideshow 5 Detik -->
+                <div class="grid grid-cols-2 gap-4 max-w-md mx-auto lg:ml-auto w-full pt-2">
+                    <div class="glass-card rounded-3xl p-2 hero-float-a cursor-pointer" onclick="nextHeroSlides()" title="Ketuk untuk ganti produk">
+                        <div class="overflow-hidden rounded-2xl bg-purple-50 aspect-square">
+                            <img id="hero-img-1" src="2314.jpg" onerror="this.src='https://placehold.co/400x400/EDE9FE/5B21B6?text=Otak2+Ikan'" alt="Otak2 Ikan" class="w-full h-full object-cover rounded-2xl hero-img-fade">
+                        </div>
+                        <p id="hero-label-1" class="text-[11px] font-semibold text-purple-900 text-center mt-2 hero-img-fade">Otak2 Ikan</p>
+                    </div>
+                    <div class="glass-card rounded-3xl p-2 hero-float-b cursor-pointer" onclick="nextHeroSlides()" title="Ketuk untuk ganti produk">
+                        <div class="overflow-hidden rounded-2xl bg-purple-50 aspect-square">
+                            <img id="hero-img-2" src="2341.jpg" onerror="this.src='https://placehold.co/400x400/F3E8FF/6B21A8?text=Dram-Dram'" alt="Dram-Dram" class="w-full h-full object-cover rounded-2xl hero-img-fade">
+                        </div>
+                        <p id="hero-label-2" class="text-[11px] font-semibold text-purple-900 text-center mt-2 hero-img-fade">Dram-Dram</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Katalog Menu & Filter Segmented Control -->
+        <section id="menu" class="space-y-8 scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-purple-950">Menu Pilihan Kami</h2>
+                    <p class="text-sm text-purple-800/70 mt-1">Pilih favoritmu, atur jumlahnya, lalu pesan praktis lewat WhatsApp.</p>
+                </div>
+
+                <!-- iOS Segmented Control -->
+                <div class="glass-panel p-1.5 rounded-2xl inline-flex flex-wrap sm:flex-nowrap gap-1 self-start md:self-auto" role="tablist">
+                    <button onclick="filterCategory('Semua')" data-cat="Semua" class="segment-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-purple-800/80 whitespace-nowrap">Semua</button>
+                    <button onclick="filterCategory('Otak-Otak')" data-cat="Otak-Otak" class="segment-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-purple-800/80 whitespace-nowrap">Otak-Otak</button>
+                    <button onclick="filterCategory('Kue & Camilan')" data-cat="Kue & Camilan" class="segment-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-purple-800/80 whitespace-nowrap">Kue &amp; Camilan</button>
+                    <button onclick="filterCategory('Kerupuk')" data-cat="Kerupuk" class="segment-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-purple-800/80 whitespace-nowrap">Kerupuk</button>
+                </div>
+            </div>
+
+            <!-- Grid Produk -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dirender melalui JavaScript -->
+            </div>
+        </section>
+
+        <!-- Section Keunggulan -->
+        <section id="keunggulan" class="space-y-6 scroll-mt-24">
+            <div class="text-center max-w-xl mx-auto">
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-purple-950">Kenapa Pilih GuriRasa?</h2>
+                <p class="text-sm text-purple-800/70 mt-1.5">Kami menjaga kualitas rasa agar cocok jadi teman santai maupun oleh-oleh spesial.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="glass-card rounded-3xl p-6 space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 text-white flex items-center justify-center shadow-md shadow-purple-500/20">
+                        <i data-lucide="leaf" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-purple-950">Bahan Segar &amp; Pilihan</h3>
+                    <p class="text-sm text-purple-900/70 leading-relaxed">Ikan, sotong, dan gonggong segar dipadukan dengan rempah asli tanpa pengawet berlebih.</p>
+                </div>
+                <div class="glass-card rounded-3xl p-6 space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-fuchsia-500 to-pink-500 text-white flex items-center justify-center shadow-md shadow-fuchsia-500/20">
+                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-purple-950">Khas Tanjung Pinang</h3>
+                    <p class="text-sm text-purple-900/70 leading-relaxed">Cita rasa autentik Kepulauan Riau yang selalu dirindukan wisatawan maupun warga lokal.</p>
+                </div>
+                <div class="glass-card rounded-3xl p-6 space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 text-white flex items-center justify-center shadow-md shadow-indigo-500/20">
+                        <i data-lucide="badge-percent" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-purple-950">Harga Terjangkau</h3>
+                    <p class="text-sm text-purple-900/70 leading-relaxed">Mulai dari Rp 1.500-an saja, kamu sudah bisa menikmati camilan lezat dan berkualitas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cara Pesan Ringkas -->
+        <section id="cara-pesan" class="glass-panel rounded-[2rem] p-7 sm:p-10 scroll-mt-24">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="space-y-2 text-center md:text-left">
+                    <h2 class="text-xl sm:text-2xl font-bold text-purple-950">Cara Pesan Super Mudah</h2>
+                    <p class="text-sm text-purple-800/75">1. Pilih produk &nbsp;•&nbsp; 2. Cek keranjang &amp; isi data &nbsp;•&nbsp; 3. Kirim pesanan otomatis ke WhatsApp.</p>
+                </div>
+                <button onclick="openCart()" class="shrink-0 inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white text-sm font-semibold shadow-lg shadow-purple-500/25 hover:opacity-95 active:scale-95 transition-all">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                    Buka Keranjang
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Halaman Mitra UMKM -->
+    <section id="umkm-view" class="hidden pt-28 pb-32 px-4 sm:px-6 max-w-6xl mx-auto space-y-12">
+        <div class="glass-panel rounded-[2.25rem] p-7 sm:p-12 text-center space-y-4">
+            <button onclick="showMainView()" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/80 hover:bg-white border border-purple-200/70 text-purple-800 text-xs font-semibold shadow-sm transition-all">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                Kembali ke Beranda
+            </button>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-purple-950">
+                Mitra <span class="bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-500 bg-clip-text text-transparent">UMKM</span> GuriRasa
+            </h1>
+            <p class="text-sm sm:text-base text-purple-900/75 max-w-2xl mx-auto leading-relaxed">
+                Kami berkolaborasi bersama pengrajin kuliner lokal di Tanjung Pinang untuk menghadirkan oleh-oleh khas Kepulauan Riau yang segar, higienis, dan autentik.
+            </p>
+        </div>
+
+        <!-- Daftar Mitra UMKM -->
+        <div class="space-y-6">
+            <h2 class="text-2xl font-bold text-purple-950 text-center sm:text-left">Daftar Mitra Kami</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <article class="glass-card rounded-3xl p-6 space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-500 to-purple-600 text-white flex items-center justify-center shadow-md">
+                                <i data-lucide="flame" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-violet-100 text-violet-700">Otak-Otak</span>
+                        </div>
+                        <h3 class="font-bold text-lg text-purple-950">Dapur Otak-Otak Sei Enam</h3>
+                        <p class="text-xs text-purple-900/70 leading-relaxed">Memproduksi Otak2 Ikan &amp; Otak2 Sotong segar setiap hari dengan resep bumbu rempah turun-temurun khas Tanjung Pinang.</p>
+                    </div>
+                    <div class="pt-3 border-t border-purple-100 flex items-center gap-1.5 text-xs font-medium text-purple-700">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                        Sei Enam, Tanjung Pinang
+                    </div>
+                </article>
+
+                <article class="glass-card rounded-3xl p-6 space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-fuchsia-500 to-pink-500 text-white flex items-center justify-center shadow-md">
+                                <i data-lucide="cookie" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-pink-100 text-pink-700">Kue &amp; Camilan</span>
+                        </div>
+                        <h3 class="font-bold text-lg text-purple-950">Rumah Kue Melayu Asli</h3>
+                        <p class="text-xs text-purple-900/70 leading-relaxed">Spesialis kue Dram-Dram gula merah dengan tekstur luar renyah dan dalam lembut, digoreng segar sebelum dikirim.</p>
+                    </div>
+                    <div class="pt-3 border-t border-purple-100 flex items-center gap-1.5 text-xs font-medium text-purple-700">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                        Tanjung Pinang Barat
+                    </div>
+                </article>
+
+                <article class="glass-card rounded-3xl p-6 space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 text-white flex items-center justify-center shadow-md">
+                                <i data-lucide="package" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-teal-100 text-teal-700">Kerupuk</span>
+                        </div>
+                        <h3 class="font-bold text-lg text-purple-950">Sentra Kerupuk Pesisir</h3>
+                        <p class="text-xs text-purple-900/70 leading-relaxed">Pengolahan Kerupuk Atom tenggiri dan Kerupuk Gonggong asli Kepulauan Riau yang higienis, gurih, dan tahan lama.</p>
+                    </div>
+                    <div class="pt-3 border-t border-purple-100 flex items-center gap-1.5 text-xs font-medium text-purple-700">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                        Kampung Bugis, Kepri
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- Keuntungan Bergabung -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div class="glass-card rounded-3xl p-5 flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center shrink-0">
+                    <i data-lucide="trending-up" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm text-purple-950">Jangkauan Lebih Luas</h4>
+                    <p class="text-xs text-purple-900/70 mt-1">Produk tampil di katalog digital GuriRasa untuk wisatawan &amp; warga lokal.</p>
+                </div>
+            </div>
+            <div class="glass-card rounded-3xl p-5 flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center shrink-0">
+                    <i data-lucide="wallet" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm text-purple-950">Tanpa Biaya Pendaftaran</h4>
+                    <p class="text-xs text-purple-900/70 mt-1">Gratis bergabung bersama komunitas UMKM kuliner Tanjung Pinang.</p>
+                </div>
+            </div>
+            <div class="glass-card rounded-3xl p-5 flex items-start gap-3.5">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                    <i data-lucide="message-square" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm text-purple-950">Pemesanan Praktis</h4>
+                    <p class="text-xs text-purple-900/70 mt-1">Sistem order langsung terhubung ke WhatsApp dengan rekap rapi.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Gabung Mitra -->
+        <div class="glass-panel rounded-[2rem] p-7 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="space-y-2 text-center md:text-left">
+                <h3 class="text-xl sm:text-2xl font-bold text-purple-950">Punya Produk Kuliner Lokal?</h3>
+                <p class="text-sm text-purple-800/75">Yuk bergabung menjadi Mitra UMKM GuriRasa dan jangkau lebih banyak pelanggan di Tanjung Pinang!</p>
+            </div>
+            <button onclick="registerMitraWA()" class="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-95 text-white text-sm font-bold shadow-lg shadow-emerald-500/20 active:scale-95 transition-all">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                Daftar Jadi Mitra
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/60 bg-white/35 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-purple-900/70">
+            <div class="flex items-center gap-2.5 font-semibold text-purple-950">
+                <span class="w-8 h-8 rounded-full bg-gradient-to-br from-violet-600 to-fuchsia-500 inline-flex items-center justify-center text-white p-1.5 shadow-sm">
+                    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                        <path d="M5 14C8.5 9.5 16.5 9.5 21.5 13C24.5 10.5 28 10 30 11C28.5 13 28.5 15 30 17C28 18 24.5 17.5 21.5 15C16.5 18.5 8.5 18.5 5 14Z" fill="white"/>
+                        <path d="M10 25C10 21.5 14.5 19.5 19.5 20.5C23 21.2 26 23 26.5 25.5C27 28 24 30 19.5 30C14.5 30 10 28 10 25Z" fill="#F5F3FF"/>
+                    </svg>
+                </span>
+                GuriRasa
+            </div>
+            <p class="text-center sm:text-right">© 2026 GuriRasa — Oleh-Oleh Khas Tanjung Pinang, Kepulauan Riau.</p>
+        </div>
+    </footer>
+
+    <!-- Modal / Sheet Keranjang Belanja (iOS Slide-Over) -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+        <div id="cart-backdrop" onclick="closeCart()" class="absolute inset-0 bg-purple-950/35 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+        <div id="cart-sheet" class="absolute right-0 top-0 bottom-0 w-full max-w-md glass-panel sm:rounded-l-[2.25rem] flex flex-col transform translate-x-full transition-transform duration-300 ease-out shadow-2xl">
+            <div class="px-6 py-5 border-b border-purple-200/50 flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-purple-950">Keranjang Belanja</h3>
+                    <p id="sheet-item-count" class="text-xs text-purple-700/75">0 item dipilih</p>
+                </div>
+                <button onclick="closeCart()" aria-label="Tutup keranjang" class="w-9 h-9 rounded-full bg-white/75 hover:bg-white border border-purple-100 flex items-center justify-center text-purple-900 transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto px-6 py-5 space-y-6">
+                <div id="cart-items-list" class="space-y-3">
+                    <!-- Item keranjang dirender via JS -->
+                </div>
+
+                <!-- Form Pemesanan -->
+                <form id="order-form" class="space-y-3.5 pt-4 border-t border-purple-200/50" onsubmit="return false;">
+                    <h4 class="text-sm font-bold text-purple-950">Data Pemesan</h4>
+                    <div>
+                        <label class="block text-xs font-medium text-purple-900/80 mb-1">Nama Pemesan *</label>
+                        <input type="text" id="cust-name" placeholder="Contoh: Rina Sari" required class="w-full glass-input rounded-xl px-3.5 py-2.5 text-sm text-purple-950 placeholder:text-purple-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-purple-900/80 mb-1">Alamat / Lokasi *</label>
+                        <input type="text" id="cust-address" placeholder="Contoh: Jl. Bintan No. 12, Tanjung Pinang" required class="w-full glass-input rounded-xl px-3.5 py-2.5 text-sm text-purple-950 placeholder:text-purple-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-purple-900/80 mb-1">Metode Pengambilan</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="delivery" value="Ambil Sendiri" checked class="peer sr-only">
+                                <div class="text-center py-2.5 px-3 rounded-xl text-xs font-semibold border border-purple-200/70 bg-white/60 text-purple-800 peer-checked:bg-violet-600 peer-checked:text-white peer-checked:border-violet-600 transition-all">
+                                    Ambil Sendiri
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="delivery" value="Diantar" class="peer sr-only">
+                                <div class="text-center py-2.5 px-3 rounded-xl text-xs font-semibold border border-purple-200/70 bg-white/60 text-purple-800 peer-checked:bg-violet-600 peer-checked:text-white peer-checked:border-violet-600 transition-all">
+                                    Diantar
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-purple-900/80 mb-1">Catatan (Opsional)</label>
+                        <textarea id="cust-note" rows="2" placeholder="Contoh: Otak-otak dibakar agak garing, antar sore jam 4" class="w-full glass-input rounded-xl px-3.5 py-2.5 text-sm text-purple-950 placeholder:text-purple-400 resize-none"></textarea>
+                    </div>
+                </form>
+            </div>
+
+            <div class="p-6 border-t border-purple-200/50 bg-white/55 backdrop-blur-xl space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-medium text-purple-800/80">Total Harga</span>
+                    <span id="cart-total-price" class="text-xl font-extrabold text-purple-950">Rp 0</span>
+                </div>
+                <button onclick="checkoutWhatsApp()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    Kirim Pesanan ke WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal / Sheet Riwayat Pembelian -->
+    <div id="history-modal" class="fixed inset-0 z-50 hidden">
+        <div id="history-backdrop" onclick="closeHistory()" class="absolute inset-0 bg-purple-950/35 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+        <div id="history-sheet" class="absolute right-0 top-0 bottom-0 w-full max-w-md glass-panel sm:rounded-l-[2.25rem] flex flex-col transform translate-x-full transition-transform duration-300 ease-out shadow-2xl">
+            <div class="px-6 py-5 border-b border-purple-200/50 flex items-center justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-purple-950">Riwayat Pembelian</h3>
+                    <p class="text-xs text-purple-700/75">Pesanan yang pernah dikirim via WhatsApp</p>
+                </div>
+                <button onclick="closeHistory()" aria-label="Tutup riwayat" class="w-9 h-9 rounded-full bg-white/75 hover:bg-white border border-purple-100 flex items-center justify-center text-purple-900 transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="history-list" class="flex-1 overflow-y-auto px-6 py-5 space-y-3">
+                <!-- Dirender via JS -->
+            </div>
+            <div class="p-5 border-t border-purple-200/50 bg-white/40">
+                <button onclick="clearHistory()" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold transition-colors">
+                    Hapus Semua Riwayat
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification (Pengganti alert) -->
+    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 translate-y-10 opacity-0 pointer-events-none z-50 transition-all duration-300">
+        <div class="glass-pill px-5 py-2.5 rounded-full flex items-center gap-2.5 text-sm font-semibold text-purple-950 shadow-xl">
+            <span class="w-5 h-5 rounded-full bg-violet-600 text-white flex items-center justify-center">
+                <i data-lucide="check" class="w-3 h-3"></i>
+            </span>
+            <span id="toast-msg">Produk ditambahkan ke keranjang</span>
+        </div>
+    </div>
+
+    <!-- Floating Bottom Cart Bar (Ala GoFood) -->
+    <div id="floating-cart-bar" class="fixed bottom-4 inset-x-0 z-40 px-4 transition-all duration-300 transform translate-y-28 opacity-0 pointer-events-none">
+        <div class="max-w-lg mx-auto">
+            <button onclick="openCart()" class="w-full rounded-2xl px-4 py-3 bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 hover:from-violet-700 hover:to-fuchsia-700 text-white shadow-2xl shadow-purple-900/30 border border-white/30 flex items-center justify-between gap-3 active:scale-[0.98] transition-all">
+                <div class="flex items-center gap-3 text-left">
+                    <div class="relative w-10 h-10 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="nav-cart-badge" class="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-[20px] h-5 px-1 text-[10px] font-bold bg-white text-purple-700 rounded-full shadow">0</span>
+                    </div>
+                    <div class="leading-tight">
+                        <span id="floating-cart-items" class="block text-sm font-bold">0 item</span>
+                        <span class="text-[11px] text-purple-100">Ketuk untuk lihat keranjang</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 bg-white/20 backdrop-blur-md px-3.5 py-2 rounded-xl">
+                    <span id="floating-cart-total" class="text-sm font-extrabold">Rp 0</span>
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Konstanta Nomor WhatsApp Tujuan (semua pemesanan & mitra)
+        const SELLER_WA_NUMBER = '6287771118441';
+
+        // Data 5 Produk Lengkap
+        const products = [
+            {
+                id: 'otak-ikan',
+                name: 'Otak2 Ikan',
+                category: 'Otak-Otak',
+                price: 1500,
+                unit: 'satuan',
+                image: '2314.jpg',
+                badgeColor: 'text-violet-700',
+                desc: 'Otak-otak ikan segar berbumbu rempah khas, dibungkus daun kelapa dan dibakar harum.'
+            },
+            {
+                id: 'otak-sotong',
+                name: 'Otak2 Sotong',
+                category: 'Otak-Otak',
+                price: 1500,
+                unit: 'satuan',
+                image: '2315.jpg',
+                badgeColor: 'text-fuchsia-700',
+                desc: 'Perpaduan sotong kenyal dan bumbu pedas manis yang gurih menggoda selera.'
+            },
+            {
+                id: 'dram-dram',
+                name: 'Dram-Dram',
+                category: 'Kue & Camilan',
+                price: 10000,
+                unit: '12 Pcs',
+                image: '2341.jpg',
+                badgeColor: 'text-pink-700',
+                desc: 'Kue cincin khas Melayu dari tepung beras dan gula merah, legit di dalam dan garing di luar.'
+            },
+            {
+                id: 'kerupuk-atom',
+                name: 'Kerupuk Atom',
+                category: 'Kerupuk',
+                price: 15000,
+                unit: '125 gram',
+                image: '2316.jpg',
+                badgeColor: 'text-indigo-700',
+                desc: 'Kerupuk ikan tenggiri bentuk mini yang super renyah, gurih, dan bikin nagih.'
+            },
+            {
+                id: 'kerupuk-gonggong',
+                name: 'Kerupuk Gonggong',
+                category: 'Kerupuk',
+                price: 20000,
+                unit: '50 gram',
+                image: '2317.jpg',
+                badgeColor: 'text-teal-700',
+                desc: 'Camilan ikonik Kepulauan Riau berbahan siput gonggong asli, renyah dan gurih laut.'
+            }
+        ];
+
+        // State Aplikasi
+        let activeCategory = 'Semua';
+        let cart = {}; // { productId: quantity }
+
+        // Format Rupiah
+        const formatRp = (num) => 'Rp ' + num.toLocaleString('id-ID');
+
+        // Notifikasi Toast
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            toast.classList.remove('translate-y-10', 'opacity-0');
+            toast.classList.add('toast-enter');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('toast-enter');
+                toast.classList.add('translate-y-10', 'opacity-0');
+            }, 2200);
+        }
+
+        // Filter Kategori Segmented Control
+        function filterCategory(category) {
+            activeCategory = category;
+            document.querySelectorAll('.segment-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.cat === category);
+            });
+            renderProducts();
+        }
+
+        // Aksi Keranjang
+        function addToCart(productId) {
+            cart[productId] = (cart[productId] || 0) + 1;
+            const prod = products.find(p => p.id === productId);
+            updateUI();
+            showToast(`${prod.name} ditambahkan`);
+        }
+
+        function updateQty(productId, delta) {
+            if (!cart[productId]) return;
+            cart[productId] += delta;
+            if (cart[productId] <= 0) {
+                delete cart[productId];
+            }
+            updateUI();
+        }
+
+        function removeItem(productId) {
+            delete cart[productId];
+            updateUI();
+        }
+
+        // Render Katalog Produk
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const filtered = activeCategory === 'Semua'
+                ? products
+                : products.filter(p => p.category === activeCategory);
+
+            grid.innerHTML = filtered.map(product => {
+                const qty = cart[product.id] || 0;
+                const fallbackUrl = `https://placehold.co/600x450/EDE9FE/5B21B6?text=${encodeURIComponent(product.name)}`;
+
+                return `
+                    <article class="glass-card rounded-[1.85rem] p-3.5 flex flex-col h-full">
+                        <div class="relative overflow-hidden rounded-[1.35rem] bg-purple-50 aspect-[4/3]">
+                            <img src="${product.image}" onerror="this.src='${fallbackUrl}'" alt="${product.name}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-semibold backdrop-blur-md bg-white/85 ${product.badgeColor} shadow-sm">
+                                ${product.category}
+                            </span>
+                        </div>
+                        <div class="px-1.5 pt-4 pb-1 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <h3 class="font-bold text-lg text-purple-950">${product.name}</h3>
+                                <p class="text-xs text-purple-900/65 mt-1 leading-relaxed">${product.desc}</p>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 pt-2 border-t border-purple-100/80">
+                                <div>
+                                    <span class="block text-lg font-extrabold text-purple-900 leading-none">${formatRp(product.price)}</span>
+                                    <span class="text-[11px] font-medium text-purple-600/80">/ ${product.unit}</span>
+                                </div>
+                                ${qty === 0 ? `
+                                    <button onclick="addToCart('${product.id}')" aria-label="Tambah ${product.name}" class="h-10 px-4 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-500 hover:from-violet-700 hover:to-fuchsia-600 text-white font-semibold text-xs shadow-md shadow-purple-500/25 flex items-center gap-1.5 active:scale-95 transition-all">
+                                        <i data-lucide="plus" class="w-4 h-4"></i>
+                                        Tambah
+                                    </button>
+                                ` : `
+                                    <div class="flex items-center gap-2 bg-purple-100/80 p-1 rounded-2xl border border-white">
+                                        <button onclick="updateQty('${product.id}', -1)" aria-label="Kurangi ${product.name}" class="w-8 h-8 rounded-xl bg-white text-purple-800 hover:bg-purple-50 flex items-center justify-center shadow-sm active:scale-95 transition-all">
+                                            <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                        <span class="w-6 text-center text-sm font-bold text-purple-950">${qty}</span>
+                                        <button onclick="updateQty('${product.id}', 1)" aria-label="Tambah ${product.name}" class="w-8 h-8 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-500 text-white flex items-center justify-center shadow-sm active:scale-95 transition-all">
+                                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                        </button>
+                                    </div>
+                                `}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // Perbarui Keranjang & Floating Bar
+        function updateUI() {
+            renderProducts();
+            const entries = Object.entries(cart);
+            const totalItems = entries.reduce((sum, [, qty]) => sum + qty, 0);
+            const totalPrice = entries.reduce((sum, [id, qty]) => {
+                const p = products.find(item => item.id === id);
+                return sum + (p ? p.price * qty : 0);
+            }, 0);
+
+            document.getElementById('nav-cart-badge').textContent = totalItems;
+            document.getElementById('sheet-item-count').textContent = `${totalItems} item dipilih`;
+            document.getElementById('cart-total-price').textContent = formatRp(totalPrice);
+            document.getElementById('floating-cart-items').textContent = `${totalItems} item dipilih`;
+            document.getElementById('floating-cart-total').textContent = formatRp(totalPrice);
+
+            const floatingBar = document.getElementById('floating-cart-bar');
+            if (totalItems > 0) {
+                floatingBar.classList.remove('translate-y-28', 'opacity-0', 'pointer-events-none');
+                floatingBar.classList.add('translate-y-0', 'opacity-100');
+            } else {
+                floatingBar.classList.add('translate-y-28', 'opacity-0', 'pointer-events-none');
+                floatingBar.classList.remove('translate-y-0', 'opacity-100');
+            }
+
+            const listEl = document.getElementById('cart-items-list');
+            if (entries.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-8 px-4 rounded-2xl bg-white/40 border border-dashed border-purple-200">
+                        <i data-lucide="shopping-bag" class="w-8 h-8 text-purple-300 mx-auto mb-2"></i>
+                        <p class="text-sm font-medium text-purple-900/70">Keranjang masih kosong</p>
+                        <p class="text-xs text-purple-600/60 mt-1">Yuk pilih camilan khas Tanjung Pinang dulu!</p>
+                    </div>
+                `;
+            } else {
+                listEl.innerHTML = entries.map(([id, qty]) => {
+                    const p = products.find(item => item.id === id);
+                    const fallbackUrl = `https://placehold.co/120x120/EDE9FE/5B21B6?text=IMG`;
+                    return `
+                        <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-white/65 border border-white/80 shadow-sm">
+                            <img src="${p.image}" onerror="this.src='${fallbackUrl}'" alt="${p.name}" class="w-14 h-14 rounded-xl object-cover shrink-0">
+                            <div class="flex-1 min-w-0">
+                                <h5 class="text-sm font-bold text-purple-950 truncate">${p.name}</h5>
+                                <p class="text-xs font-semibold text-purple-700">${formatRp(p.price * qty)}</p>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="updateQty('${id}', -1)" class="w-7 h-7 rounded-lg bg-purple-100/80 hover:bg-purple-200/80 text-purple-900 flex items-center justify-center transition-colors">
+                                    <i data-lucide="minus" class="w-3 h-3"></i>
+                                </button>
+                                <span class="w-5 text-center text-xs font-bold text-purple-950">${qty}</span>
+                                <button onclick="updateQty('${id}', 1)" class="w-7 h-7 rounded-lg bg-violet-600 hover:bg-violet-700 text-white flex items-center justify-center transition-colors">
+                                    <i data-lucide="plus" class="w-3 h-3"></i>
+                                </button>
+                                <button onclick="removeItem('${id}')" aria-label="Hapus item" class="w-7 h-7 ml-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-500 flex items-center justify-center transition-colors">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            lucide.createIcons();
+        }
+
+        // Buka / Tutup Modal Keranjang
+        function openCart() {
+            const modal = document.getElementById('cart-modal');
+            const backdrop = document.getElementById('cart-backdrop');
+            const sheet = document.getElementById('cart-sheet');
+            modal.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                backdrop.classList.remove('opacity-0');
+                sheet.classList.remove('translate-x-full');
+            });
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            const modal = document.getElementById('cart-modal');
+            const backdrop = document.getElementById('cart-backdrop');
+            const sheet = document.getElementById('cart-sheet');
+            backdrop.classList.add('opacity-0');
+            sheet.classList.add('translate-x-full');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        // Riwayat Pembelian (localStorage)
+        const HISTORY_KEY = 'gurirasa_history';
+
+        function getHistory() {
+            try {
+                return JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveHistory(order) {
+            const list = getHistory();
+            list.unshift(order);
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 20)));
+        }
+
+        function renderHistory() {
+            const listEl = document.getElementById('history-list');
+            const history = getHistory();
+            if (history.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-10 px-4 rounded-2xl bg-white/40 border border-dashed border-purple-200">
+                        <i data-lucide="history" class="w-8 h-8 text-purple-300 mx-auto mb-2"></i>
+                        <p class="text-sm font-medium text-purple-900/70">Belum ada riwayat pembelian</p>
+                        <p class="text-xs text-purple-600/60 mt-1">Pesanan yang kamu kirim ke WhatsApp akan muncul di sini.</p>
+                    </div>
+                `;
+            } else {
+                listEl.innerHTML = history.map(item => `
+                    <div class="p-4 rounded-2xl bg-white/65 border border-white/80 shadow-sm space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-semibold text-violet-700">${item.date}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-700">${item.delivery}</span>
+                        </div>
+                        <p class="text-xs text-purple-900/80 whitespace-pre-line leading-relaxed">${item.itemsText}</p>
+                        <div class="pt-2 border-t border-purple-100 flex items-center justify-between">
+                            <span class="text-xs text-purple-700/80">Total</span>
+                            <span class="text-sm font-extrabold text-purple-950">${formatRp(item.total)}</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            lucide.createIcons();
+        }
+
+        function openHistory() {
+            renderHistory();
+            const modal = document.getElementById('history-modal');
+            const backdrop = document.getElementById('history-backdrop');
+            const sheet = document.getElementById('history-sheet');
+            modal.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                backdrop.classList.remove('opacity-0');
+                sheet.classList.remove('translate-x-full');
+            });
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeHistory() {
+            const modal = document.getElementById('history-modal');
+            const backdrop = document.getElementById('history-backdrop');
+            const sheet = document.getElementById('history-sheet');
+            backdrop.classList.add('opacity-0');
+            sheet.classList.add('translate-x-full');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        function clearHistory() {
+            localStorage.removeItem(HISTORY_KEY);
+            renderHistory();
+            showToast('Riwayat pembelian dihapus');
+        }
+
+        // Navigasi Dropdown & Halaman Mitra UMKM
+        function toggleNavMenu(forceState) {
+            const dropdown = document.getElementById('nav-dropdown');
+            const isHidden = dropdown.classList.contains('hidden');
+            const shouldShow = typeof forceState === 'boolean' ? forceState : isHidden;
+            dropdown.classList.toggle('hidden', !shouldShow);
+            lucide.createIcons();
+        }
+
+        function showMainView() {
+            document.getElementById('main-view').classList.remove('hidden');
+            document.getElementById('umkm-view').classList.add('hidden');
+        }
+
+        function showUmkmView() {
+            document.getElementById('main-view').classList.add('hidden');
+            document.getElementById('umkm-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        // Tautan WhatsApp (semua menggunakan SELLER_WA_NUMBER)
+        function orderDirectWA() {
+            const msg = encodeURIComponent('Halo GuriRasa, saya ingin tanya / pesan oleh-oleh khas Tanjung Pinang.');
+            window.open(`https://wa.me/${SELLER_WA_NUMBER}?text=${msg}`, '_blank');
+        }
+
+        function registerMitraWA() {
+            const msg = encodeURIComponent('Halo GuriRasa, saya tertarik untuk mendaftar sebagai Mitra UMKM.');
+            window.open(`https://wa.me/${SELLER_WA_NUMBER}?text=${msg}`, '_blank');
+        }
+
+        // Checkout ke WhatsApp dari Keranjang
+        function checkoutWhatsApp() {
+            const entries = Object.entries(cart);
+            if (entries.length === 0) {
+                showToast('Keranjang masih kosong, pilih produk dulu ya!');
+                return;
+            }
+
+            const name = document.getElementById('cust-name').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const delivery = document.querySelector('input[name="delivery"]:checked').value;
+            const note = document.getElementById('cust-note').value.trim();
+
+            if (!name || !address) {
+                showToast('Mohon lengkapi Nama dan Alamat pemesan');
+                if (!name) document.getElementById('cust-name').focus();
+                else document.getElementById('cust-address').focus();
+                return;
+            }
+
+            let totalPrice = 0;
+            const itemsText = entries.map(([id, qty]) => {
+                const p = products.find(item => item.id === id);
+                const sub = p.price * qty;
+                totalPrice += sub;
+                return `• ${p.name} (${qty}x) — ${formatRp(sub)}`;
+            }).join('\n');
+
+            const message =
+`Halo *GuriRasa*, saya ingin memesan:
+
+${itemsText}
+
+*Total Harga: ${formatRp(totalPrice)}*
+
+*Data Pemesan:*
+Nama: ${name}
+Alamat: ${address}
+Metode: ${delivery}${note ? `\nCatatan: ${note}` : ''}
+
+Terima kasih!`;
+
+            saveHistory({
+                date: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }),
+                itemsText,
+                total: totalPrice,
+                delivery
+            });
+
+            window.open(`https://wa.me/${SELLER_WA_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // Hero Auto-Slideshow (ganti gambar tiap 5 detik)
+        let heroSlideIndex = 0;
+        let heroSlideTimer;
+
+        function updateHeroSlideCard(imgId, labelId, product) {
+            const imgEl = document.getElementById(imgId);
+            const labelEl = document.getElementById(labelId);
+            if (!imgEl || !labelEl || !product) return;
+
+            imgEl.classList.add('is-switching');
+            labelEl.classList.add('is-switching');
+
+            setTimeout(() => {
+                const fallbackUrl = `https://placehold.co/400x400/EDE9FE/5B21B6?text=${encodeURIComponent(product.name)}`;
+                imgEl.src = product.image;
+                imgEl.alt = product.name;
+                imgEl.onerror = () => { imgEl.src = fallbackUrl; };
+                labelEl.textContent = product.name;
+
+                imgEl.classList.remove('is-switching');
+                labelEl.classList.remove('is-switching');
+            }, 350);
+        }
+
+        function nextHeroSlides() {
+            heroSlideIndex = (heroSlideIndex + 1) % products.length;
+            const secondIndex = (heroSlideIndex + 2) % products.length;
+            updateHeroSlideCard('hero-img-1', 'hero-label-1', products[heroSlideIndex]);
+            updateHeroSlideCard('hero-img-2', 'hero-label-2', products[secondIndex]);
+            resetHeroTimer();
+        }
+
+        function resetHeroTimer() {
+            clearInterval(heroSlideTimer);
+            heroSlideTimer = setInterval(nextHeroSlides, 5000);
+        }
+
+        // Tutup dropdown menu jika klik di luar area header
+        document.addEventListener('click', (e) => {
+            const header = document.querySelector('header');
+            const dropdown = document.getElementById('nav-dropdown');
+            if (header && dropdown && !header.contains(e.target) && !dropdown.classList.contains('hidden')) {
+                dropdown.classList.add('hidden');
+            }
+        });
+
+        // Inisialisasi
+        window.addEventListener('DOMContentLoaded', () => {
+            updateUI();
+            resetHeroTimer();
+        });
+    </script>
+</body>
+</html>
